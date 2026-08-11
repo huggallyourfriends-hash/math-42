@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Space Bar Clicker Deluxe</title>
+<style>
+    body {
+        font-family: Arial;
+        background: url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa') no-repeat center center fixed;
+        background-size: cover;
+        color: white;
+        text-align: center;
+        margin-top: 50px;
+    }
+
+    #score {
+        font-size: 60px;
+        transition: transform 0.1s;
+    }
+
+    #score.animate {
+        transform: scale(1.2);
+    }
+
+    #shop {
+        margin-top: 30px;
+        background: rgba(0,0,0,0.6);
+        padding: 20px;
+        width: 350px;
+        margin-left: auto;
+        margin-right: auto;
+        border-radius: 10px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        background: #444;
+        color: white;
+    }
+
+    button:hover {
+        background: #666;
+    }
+</style>
+</head>
+<body>
+
+<h1>Space Bar Clicker Deluxe</h1>
+<h2>Score: <span id="score">0</span></h2>
+<h3>PPC: <span id="ppc">1</span> | Autoclickers: <span id="auto">0</span></h3>
+
+<div id="shop">
+    <h2>Shop</h2>
+
+    <button onclick="buyUpgrade()">Upgrade Click (+1 PPC)<br>Cost: <span id='upgradeCost'>5</span></button>
+
+    <button onclick="buyAuto()">Autoclicker (+1/sec)<br>Cost: <span id='autoCost'>20</span></button>
+
+    <button onclick="buyMultiplier()">Multiplier (x2 PPC)<br>Cost: <span id='multiCost'>50</span></button>
+
+    <button onclick="buyMega()">Mega Boost (+50 PPC)<br>Cost: <span id='megaCost'>200</span></button>
+</div>
+
+<audio id="clickSound">
+    <source src="https://www.myinstants.com/media/sounds/click.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+var game = {
+    counter: 0,
+    ppc: 1,
+    autoclickers: 0,
+
+    upgradeCost: 5,
+    autoCost: 20,
+    multiCost: 50,
+    megaCost: 200
+};
+
+document.body.onkeydown = function(e) {
+    if (e.code === "Space") {
+        game.counter += game.ppc;
+        animateScore();
+        playSound();
+        updateDisplay();
+    }
+};
+
+function buyUpgrade() {
+    if (game.counter >= game.upgradeCost) {
+        game.counter -= game.upgradeCost;
+        game.ppc++;
+        game.upgradeCost = Math.floor(game.upgradeCost * 1.3);
+        updateDisplay();
+    }
+}
+
+function buyAuto() {
+    if (game.counter >= game.autoCost) {
+        game.counter -= game.autoCost;
+        game.autoclickers++;
+        game.autoCost = Math.floor(game.autoCost * 1.4);
+        updateDisplay();
+    }
+}
+
+function buyMultiplier() {
+    if (game.counter >= game.multiCost) {
+        game.counter -= game.multiCost;
+        game.ppc *= 2;
+        game.multiCost = Math.floor(game.multiCost * 2);
+        updateDisplay();
+    }
+}
+
+function buyMega() {
+    if (game.counter >= game.megaCost) {
+        game.counter -= game.megaCost;
+        game.ppc += 50;
+        game.megaCost = Math.floor(game.megaCost * 2.5);
+        updateDisplay();
+    }
+}
+
+setInterval(function() {
+    game.counter += game.autoclickers;
+    updateDisplay();
+}, 1000);
+
+function updateDisplay() {
+    document.getElementById("score").innerText = game.counter;
+    document.getElementById("ppc").innerText = game.ppc;
+    document.getElementById("auto").innerText = game.autoclickers;
+
+    document.getElementById("upgradeCost").innerText = game.upgradeCost;
+    document.getElementById("autoCost").innerText = game.autoCost;
+    document.getElementById("multiCost").innerText = game.multiCost;
+    document.getElementById("megaCost").innerText = game.megaCost;
+}
+
+function animateScore() {
+    let score = document.getElementById("score");
+    score.classList.add("animate");
+    setTimeout(() => score.classList.remove("animate"), 100);
+}
+
+function playSound() {
+    document.getElementById("clickSound").play();
+}
+</script>
+
+</body>
+</html>
